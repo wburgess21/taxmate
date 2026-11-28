@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "studio/**",
     // Plain Node tests (npm test), run with type stripping.
     "tests/**",
+    // The launch films are browser scripts rendered by their own tooling, not part of the site.
+    "launch-film/**",
   ]),
 ]);
 

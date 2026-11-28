@@ -43,3 +43,8 @@ next-env.d.ts
 
 # pnpm lockfile (project uses npm)
 pnpm-lock.yaml
+
+# launch films: the Python env (rebuild with `python3 -m venv venv && venv/bin/pip install imageio-ffmpeg`)
+# and the rendered videos and scores (re-render with launch-film/render-all.sh)
+/launch-film/venv/
+/launch-film/out/

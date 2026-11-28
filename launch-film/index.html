@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>TaxMate — launch film</title>
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url(assets/instrument-serif.woff2) format("woff2"); font-style: normal; }
+  @font-face { font-family: "Instrument Serif"; src: url(assets/instrument-serif-italic.woff2) format("woff2"); font-style: italic; }
+  @font-face { font-family: "Geist"; src: url(assets/geist.woff2) format("woff2"); font-weight: 100 900; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #0a0f0c; }
+  #frame { position: relative; overflow: hidden; }
+  #bg, #stage, #coins, #grain, #vignette { position: absolute; inset: 0; }
+  #stage { transform-origin: 50% 50%; }
+  #coins { width: 100%; height: 100%; }
+  .card { position: absolute; left: 50%; top: 50%; text-align: center; will-change: transform, opacity, filter; display: none; }
+  .serif { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.08; }
+  .sans { font-family: "Geist", sans-serif; font-weight: 400; letter-spacing: 0; line-height: 1.3; }
+  .label { font-family: "Geist", sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; }
+  .italic { font-style: italic; }
+  #mark { position: absolute; left: 50%; top: 50%; opacity: 0; }
+  #mark svg { width: 100%; height: 100%; display: block; }
+  #bench { position: absolute; left: 50%; top: 50%; opacity: 0; color: #0f1712; }
+  #bench h2 { font-family: "Instrument Serif", serif; font-weight: 400; margin: 0; letter-spacing: -0.01em; line-height: 1.05; }
+  #bench .cap { font-family: "Geist", sans-serif; color: #5d6761; margin-top: 14px; }
+  #bench .rows { margin-top: 56px; display: grid; row-gap: 34px; }
+  #bench .row { display: grid; align-items: center; column-gap: 28px; }
+  #bench .name { font-family: "Geist", sans-serif; line-height: 1.25; }
+  #bench .track { position: relative; height: 44px; }
+  #bench .bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #cfcabd; }
+  #bench .bar.us { background: #005424; }
+  #bench .bar.dnf { background: linear-gradient(90deg, #cfcabd 70%, rgba(207,202,189,0)); }
+  #bench .val { font-family: "Geist", sans-serif; font-variant-numeric: tabular-nums; }
+  #bench .val.us { color: #005424; font-weight: 600; }
+  #bench .rule { position: absolute; top: -10px; bottom: -10px; width: 1px; background: rgba(15,23,18,0.14); }
+  #bench .foot { font-family: "Geist", sans-serif; color: #5d6761; margin-top: 44px; }
+  #grain { mix-blend-mode: overlay; pointer-events: none; }
+  #vignette { pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="bg"></div>
+  <div id="stage">
+    <canvas id="coins"></canvas>
+    <div id="mark"></div>
+    <div id="bench"></div>
+  </div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+</div>
+<script type="module">import(({ social: "./social.js", bumper: "./bumper.js", spot: "./spot.js", accountantless: "./accountantless.js" })[new URLSearchParams(location.search).get("film")] ?? "./film.js");</script>
+</body>
+</html>
