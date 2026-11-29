@@ -5,15 +5,15 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata = {
   title: "Privacy Policy",
-  description: "How TaxMate handles your information: your calculations stay on your device, with no account and no in-app analytics.",
+  description: "How TaxMate handles your information: your calculations stay on your device, with no account and no advertising.",
   alternates: { canonical: "/privacy" },
 };
 
-const LAST_UPDATED = "2 November 2026";
+const LAST_UPDATED = "29 November 2026";
 
 const SUMMARY = [
   { icon: Smartphone, title: "Stored on your device", body: "Everything you enter is saved in the app on your iPhone or iPad. We don’t have servers that receive it." },
-  { icon: Lock, title: "No account, no tracking", body: "There’s no sign-up, and the app contains no analytics, advertising or tracking code." },
+  { icon: Lock, title: "No account, no advertising", body: "There’s no sign-up and no advertising. Basic usage and purchase analytics never include what you enter." },
   { icon: Bell, title: "Reminders stay local", body: "Deadline reminders are scheduled on your device by iOS. Nothing is sent to us." },
   { icon: Share2, title: "You choose what to share", body: "PDFs, CSVs and payday cards only leave your device when you share them." },
 ];
@@ -110,7 +110,7 @@ export default function PrivacyPolicy() {
             <ul className="mb-4 list-disc space-y-2 pl-6">
               <li>It does not ask you to create an account or sign in.</li>
               <li>It does not send your figures, answers or history to us or to any server.</li>
-              <li>It contains no analytics, advertising, tracking or crash-reporting software, and does not track you across other apps or websites.</li>
+              <li>It contains no advertising, and does not track you across other apps or websites.</li>
               <li>It does not ask for access to your location, contacts, photos, camera or microphone.</li>
             </ul>
           </section>
@@ -140,8 +140,42 @@ export default function PrivacyPolicy() {
             <p className="mb-4">
               TaxMate Plus, whether yearly or lifetime, is bought through Apple&rsquo;s App Store. Apple processes the payment; we never receive your
               payment details. The app checks your purchase with Apple on your device and remembers on the device that Plus
-              is unlocked. Apple&rsquo;s handling of purchases is covered by{" "}
+              is unlocked. From version 1.1.2, your purchase history is also shared with RevenueCat for analytics, as
+              described below. Apple&rsquo;s handling of purchases is covered by{" "}
               <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple&rsquo;s privacy policy</a>.
+            </p>
+          </section>
+
+          <section className="mb-12">
+            <h2>Analytics</h2>
+            <p className="mb-4">
+              From version 1.1.2, the app includes RevenueCat, a service run by RevenueCat, Inc. in the United States. We
+              use it only for analytics: to understand how many people use the app, which TaxMate Plus pages are seen,
+              and how purchases are doing.
+            </p>
+            <p className="mb-4">RevenueCat receives:</p>
+            <ul className="mb-4 list-disc space-y-2 pl-6">
+              <li>A random customer ID created by the app, and a device identifier.</li>
+              <li>Device and app details, such as device model, iOS version, app version, language and region.</li>
+              <li>When the app is used and when a TaxMate Plus page is shown.</li>
+              <li>Your purchase history for TaxMate Plus, which Apple&rsquo;s servers also send to RevenueCat directly.</li>
+            </ul>
+            <p className="mb-4">
+              RevenueCat never receives your name, email address or payment details, or anything you enter in the app:
+              your figures, answers, history and notes stay on your device.
+            </p>
+            <p className="mb-4">
+              RevenueCat processes this information on our behalf and only on our instructions, under a data processing
+              agreement. That agreement does not allow RevenueCat to sell or share it, though RevenueCat may use it in
+              aggregated, de-identified form to improve its service. We don&rsquo;t use it for advertising. The
+              information is kept for as long as we use RevenueCat. If we stop, RevenueCat deletes it within about 90
+              days, and removes it from backups generally within a further 90 days. See{" "}
+              <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener noreferrer">RevenueCat&rsquo;s privacy policy</a>{" "}
+              for more.
+            </p>
+            <p className="mb-4">
+              If you&rsquo;d like this information deleted, email us. Because it isn&rsquo;t linked to your name or
+              email, we&rsquo;ll need to work out with you which record is yours.
             </p>
           </section>
 
@@ -200,9 +234,9 @@ export default function PrivacyPolicy() {
             <h2>Legal basis and your rights</h2>
             <p className="mb-4">
               We follow the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. The small
-              amount of personal data we do process (website analytics and server logs, and emails you send us) is
-              processed on the basis of our legitimate interests in running a secure, working website and answering your
-              questions.
+              amount of personal data we do process (app analytics through RevenueCat, website analytics and server logs,
+              and emails you send us) is processed on the basis of our legitimate interests in understanding how the app
+              is used and how TaxMate Plus is doing, running a secure, working website, and answering your questions.
             </p>
             <p className="mb-4">
               You have the right to ask for access to, correction of, or deletion of personal data we hold about you, to
@@ -218,9 +252,12 @@ export default function PrivacyPolicy() {
           <section className="mb-12">
             <h2>International transfers</h2>
             <p className="mb-4">
-              The app does not transfer the information you enter anywhere. Vercel, which hosts the website and provides
-              its analytics, may process website data in the United States and other countries. Where it does, the transfer is
-              covered by the safeguards that UK data protection law requires.
+              The app does not transfer the information you enter anywhere. RevenueCat stores app analytics in the United
+              States, on Amazon Web Services. That transfer is covered by RevenueCat&rsquo;s data processing agreement,
+              which uses the EU Standard Contractual Clauses with the UK Information Commissioner&rsquo;s International
+              Data Transfer Addendum. Vercel, which hosts the website and provides its analytics, may process website data
+              in the United States and other countries. Where it does, the transfer is covered by the safeguards that UK
+              data protection law requires.
             </p>
           </section>
 
