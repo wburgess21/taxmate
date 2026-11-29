@@ -22,7 +22,7 @@ import { faqSchema } from "@/lib/schema";
 const PRIVACY = [
   { icon: Lock, title: "No account", body: "No sign-up, no password, no email address. Open it and start." },
   { icon: Smartphone, title: "Saved on your device", body: "Answers, drafts and results live in the app, on your iPhone or iPad." },
-  { icon: EyeOff, title: "No tracking", body: "No analytics, advertising or tracking code inside the app." },
+  { icon: EyeOff, title: "Private", body: "We never see the figures or answers you enter." },
   { icon: Bell, title: "Local reminders", body: "Deadline reminders are scheduled by iOS on your device." },
 ];
 

@@ -61,7 +61,7 @@ export function llmsTxt(sections: LlmsSection[] = []) {
     "",
     `- Platform: iPhone and iPad (iOS and iPadOS). App Store: ${APP_STORE_URL}`,
     "- Price: free to download, and every calculator gives a free estimate. TaxMate Plus is an in-app purchase: £24.99 a year, or £49.99 for lifetime access.",
-    "- Privacy: no account or sign-up. Calculations are stored on the device and not sent to TaxMate. No analytics, advertising or tracking code in the app.",
+    "- Privacy: no account or sign-up. Calculations are stored on the device and not sent to TaxMate. No advertising.",
     `- Tax year: estimates use ${TAX_YEAR} HMRC rates and thresholds, including Scottish Income Tax bands, and are updated each tax year.`,
     "- For: employees, sole traders and freelancers, company directors, landlords, and people with a salary and side income.",
     `- Free on the web: ${CALCULATORS.length} calculators at ${SITE_URL}/calculators, with no sign-up.`,
