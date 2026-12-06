@@ -298,8 +298,30 @@ export function vatSplit(amount: number, rate: number, mode: "add" | "remove") {
 }
 
 /** When Making Tax Digital for Income Tax applies, from qualifying income (self-employment and property turnover). */
-export function mtdStart(qualifyingIncome: number) {
-  return RULES.mtd.find((m) => qualifyingIncome > m.over) ?? null;
+export type MtdTaxYear = (typeof RULES.mtd)[number]["basedOn"];
+
+/** Blank or invalid figures are unknown, not zero. Accept the site's usual money formats. */
+export function parseMtdIncome(raw: string) {
+  const value = raw.trim().toLowerCase().replace(/^£\s*/, "");
+  const parts = /^((?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)([km]?)$/.exec(value);
+  if (!parts) return undefined;
+  const amount = Number(parts[1].replace(/,/g, "")) * (parts[2] === "m" ? 1e6 : parts[2] === "k" ? 1e3 : 1);
+  const pence = Math.round(amount * 100);
+  return Number.isSafeInteger(pence) ? pence / 100 : undefined;
+}
+
+/** Return the earliest known start and any returns that could still change it. */
+export function mtdStart(incomeByYear: Partial<Record<MtdTaxYear, number>>) {
+  const missing: MtdTaxYear[] = [];
+  for (const rule of RULES.mtd) {
+    const income = incomeByYear[rule.basedOn];
+    if (income === undefined || !Number.isFinite(income) || income < 0) {
+      missing.push(rule.basedOn);
+    } else if (income > rule.over) {
+      return { match: rule, income, missing };
+    }
+  }
+  return { match: null, missing };
 }
 
 /**
