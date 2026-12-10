@@ -60,8 +60,8 @@ export default async function SalaryPage({ params }: Props) {
           [gbp(f.keep / 52), "A week"],
           [pct(f.effective, 1), "Of your pay goes in tax and NI"],
         ].map(([figure, label]) => (
-          <li key={label} className="surface-card p-5 sm:p-6">
-            <p className="text-3xl font-light tracking-tight tabular-nums sm:text-4xl" style={{ color: "var(--tint)" }}>{figure}</p>
+          <li key={label} className="surface-card p-4 sm:p-6">
+            <p className="text-[clamp(1.25rem,6.5vw,1.875rem)] font-light tracking-tight tabular-nums sm:text-4xl" style={{ color: "var(--tint)" }}>{figure}</p>
             <p className="mt-2 text-[0.9375rem] text-muted">{label}</p>
           </li>
         ))}
@@ -81,6 +81,7 @@ export default async function SalaryPage({ params }: Props) {
                 ["Take-home", ...per(f.keep)],
               ]}
               strongLast
+              phoneHidden={[3, 4]}
             />
           </div>
 
@@ -90,6 +91,7 @@ export default async function SalaryPage({ params }: Props) {
                 caption={`How the Income Tax is worked out. Your Personal Allowance is ${gbp(f.allowance)}.`}
                 head={["Band", "Rate", "Pay in band", "Tax"]}
                 rows={f.bands.map((b) => [b.name, pct(b.rate), gbp(b.amount), money(b.tax)])}
+                phoneHidden={[2]}
               />
             </div>
           )}
@@ -125,12 +127,12 @@ export default async function SalaryPage({ params }: Props) {
 
         <aside className="lg:sticky lg:top-28 lg:self-start" aria-labelledby="nearby-heading">
           <h2 id="nearby-heading" className="kicker">Nearby salaries</h2>
-          <ul className="mt-5 grid grid-cols-2 gap-2">
+          <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
             {f.nearby.map((n) => (
               <li key={n}>
-                <Link href={salaryPath(n)} className="surface-card link-card !flex-row items-center justify-between !gap-2 !p-3.5 text-[0.9375rem]">
-                  <span className="font-medium">{gbp(n)}</span>
-                  <span className="text-muted tabular-nums">{gbp(salaryFacts(n).keep / 12)}/mo</span>
+                <Link href={salaryPath(n)} className="surface-card link-card !gap-0.5 !p-4">
+                  <span className="font-medium tabular-nums">{gbp(n)}</span>
+                  <span className="text-[0.875rem] text-muted tabular-nums">{gbp(salaryFacts(n).keep / 12)} a month</span>
                 </Link>
               </li>
             ))}
