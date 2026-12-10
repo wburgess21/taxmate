@@ -4,6 +4,10 @@ import { AUDIENCES } from "@/lib/audiences";
 import { getPostIndex } from "@/lib/sanity";
 import { calcUrl } from "@/lib/calcSchema";
 import { SITE_URL, TAX_YEAR } from "@/lib/site";
+import { salaryAnswer, salaryFacts, salaryPath } from "@/lib/salaries";
+
+/** Salaries people search for most, listed with their answer; the index links every one. */
+const POPULAR = [20_000, 25_000, 30_000, 35_000, 40_000, 45_000, 50_000, 60_000, 70_000, 80_000, 100_000, 125_000, 150_000];
 
 /** Rebuilt hourly (and on publish) so new posts are listed. */
 export const revalidate = 3600;
@@ -16,6 +20,13 @@ export async function GET() {
       links: [
         { title: "All calculators", url: `${SITE_URL}/calculators` },
         ...CALCULATORS.map((c) => ({ title: `${c.name} calculator`, url: calcUrl(c.slug), note: c.description })),
+      ],
+    },
+    {
+      title: "Salary after tax",
+      links: [
+        { title: `Every salary from £10,000 to £200,000 after tax (${TAX_YEAR})`, url: `${SITE_URL}/salary`, note: "One page per salary, in £1,000 steps to £100,000 and £5,000 steps above, at /salary/<amount>" },
+        ...POPULAR.map((s) => ({ title: `£${s.toLocaleString("en-GB")} after tax`, url: `${SITE_URL}${salaryPath(s)}`, note: salaryAnswer(salaryFacts(s)) })),
       ],
     },
     {
