@@ -16,6 +16,13 @@ import { DEFAULT_OG_IMAGES } from "@/lib/og";
 
 type Props = { params: Promise<{ audience: string }> };
 
+/** Guides that have a page for every amount link to it under their dates. */
+const AMOUNTS: Record<string, [string, string]> = {
+  employees: ["/salary", "Take-home pay for every salary"],
+  "self-employed": ["/self-employed", "What you keep from every profit"],
+  "side-hustle": ["/self-employed", "What you keep from every profit"],
+};
+
 /** Rebuilt daily for the upcoming dates. */
 export const revalidate = 86400;
 export const dynamicParams = false;
@@ -64,6 +71,7 @@ export default async function AudiencePage({ params }: Props) {
             ))}
           </ul>
           <Link href="/key-dates" className="mt-5 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent underline-offset-4 hover:underline">All key dates and calendar <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          {AMOUNTS[a.slug] && <Link href={AMOUNTS[a.slug][0]} className="mt-3 flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent underline-offset-4 hover:underline">{AMOUNTS[a.slug][1]} <ArrowRight className="h-4 w-4" aria-hidden /></Link>}
         </aside>
       </div>
 

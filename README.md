@@ -15,6 +15,7 @@ Setup tasks and open questions for the site owner are in [TODO.md](TODO.md).
 | `/` | The home page: a scroll-driven tour of the app's first run, a salary splitter, the tools, key dates, privacy, TaxMate Plus and FAQs |
 | `/calculators` and `/calculators/<name>` | Ten free web calculators (see below) |
 | `/salary` and `/salary/<amount>` | Take-home pay for every salary from £10,000 to £100,000 in £1,000 steps and to £200,000 in £5,000 steps (`lib/salaries.ts`), with tax bands, Scotland, pension, student loan and pay-rise figures and FAQ data |
+| `/self-employed` and `/self-employed/<amount>` | What a sole trader keeps from the same amounts as profit (`lib/profits.ts`): Income Tax, Class 4, what to set aside, payments on account dates, Making Tax Digital, expenses, pension, Scotland and the employee comparison |
 | `/tax-rates` | Every 2026/27 rate and threshold, built from `lib/taxRules.ts` |
 | `/key-dates` and `/key-dates.ics` | HMRC deadlines for the next 12 months, filterable by who they apply to, and a subscribable iCalendar feed with a reminder a week before each date |
 | `/for` and `/for/<audience>` | Guides for employees, sole traders, side hustles, landlords and company directors |
