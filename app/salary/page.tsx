@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/site";
 import { InnerPage, PageHeading } from "@/components/site/InnerPage";
 import { JsonLd } from "@/components/site/JsonLd";
 import { AppCta } from "@/components/site/AppCta";
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 
 const Y = RULES.taxYear;
 const title = `Salary After Tax ${Y}: Take-Home Pay for Every UK Salary`;
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} · TaxMate` },
   description,
   alternates: { canonical: "/salary" },
-  openGraph: { title, description, url: "/salary" },
+  openGraph: { title, description, url: "/salary", images: DEFAULT_OG_IMAGES },
 };
 
 const GROUPS: [string, number, number][] = [

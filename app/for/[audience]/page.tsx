@@ -12,6 +12,7 @@ import { CalcCard } from "@/components/site/CalcCard";
 import { Faq } from "@/components/sections/Faq";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 
 type Props = { params: Promise<{ audience: string }> };
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${a.title} · TaxMate` },
     description: a.description,
     alternates: { canonical: `/for/${a.slug}` },
-    openGraph: { title: a.title, description: a.description, url: `/for/${a.slug}`, type: "article" },
+    openGraph: { title: a.title, description: a.description, url: `/for/${a.slug}`, type: "article", images: DEFAULT_OG_IMAGES },
   };
 }
 
