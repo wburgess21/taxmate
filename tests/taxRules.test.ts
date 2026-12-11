@@ -37,10 +37,38 @@ eq("Combined £50k/£10k SA tax", T.combinedIncome(50000, 10000, "rUK").tax - T.
 eq("Combined £50k/£10k Class 4", T.combinedIncome(50000, 10000, "rUK").class4, 0);
 eq("VAT £100 +20%", T.vatSplit(100, 0.2, "add").gross, 120);
 
-test("MTD: exactly on a threshold doesn't trigger it", () => {
-  assert.equal(T.mtdStart(50_000)?.from, 2027);
-  assert.equal(T.mtdStart(50_000.01)?.from, 2026);
-  assert.equal(T.mtdStart(20_000), null);
+test("MTD: checks each figure against its own return", () => {
+  const result = T.mtdStart({ "2024/25": 25_000, "2025/26": 55_000 });
+  assert.equal(result.match?.from, 2027);
+  assert.equal(result.income, 55_000);
+  assert.deepEqual(result.missing, []);
+  assert.equal(T.mtdStart({ "2024/25": 0, "2025/26": 0, "2026/27": 38_000 }).match?.from, 2028);
+  assert.equal(T.mtdStart({ "2024/25": 55_000, "2025/26": 60_000, "2026/27": 65_000 }).match?.from, 2026);
+});
+
+test("MTD: exact thresholds do not trigger a start", () => {
+  const atThresholds = { "2024/25": 50_000, "2025/26": 30_000, "2026/27": 20_000 };
+  assert.deepEqual(T.mtdStart(atThresholds), { match: null, missing: [] });
+  assert.equal(T.mtdStart({ ...atThresholds, "2024/25": 50_000.01 }).match?.from, 2026);
+  assert.equal(T.mtdStart({ ...atThresholds, "2025/26": 30_000.01 }).match?.from, 2027);
+  assert.equal(T.mtdStart({ ...atThresholds, "2026/27": 20_000.01 }).match?.from, 2028);
+});
+
+test("MTD: unknown earlier returns can change a known date; unknown later returns cannot", () => {
+  const result = T.mtdStart({ "2025/26": 55_000 });
+  assert.equal(result.match?.from, 2027);
+  assert.deepEqual(result.missing, ["2024/25"]);
+  assert.deepEqual(T.mtdStart({ "2025/26": 0 }), { match: null, missing: ["2024/25", "2026/27"] });
+  assert.deepEqual(T.mtdStart({}), { match: null, missing: ["2024/25", "2025/26", "2026/27"] });
+});
+
+test("MTD: amount parsing distinguishes explicit zero from missing and invalid input", () => {
+  assert.equal(T.parseMtdIncome("0"), 0);
+  assert.equal(T.parseMtdIncome("£50,000.01"), 50_000.01);
+  assert.equal(T.parseMtdIncome("55k"), 55_000);
+  for (const invalid of ["", " ", "invalid", "-1", "55,00", "Infinity"]) {
+    assert.equal(T.parseMtdIncome(invalid), undefined);
+  }
 });
 
 test("An expense can't save more than the tax on the profit; the rest is a loss", () => {
