@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { faqSchema } from "@/lib/schema";
+import { TAX_YEAR } from "@/lib/site";
 import { InnerPage, PageHeading, SectionHeading } from "@/components/site/InnerPage";
 import { JsonLd } from "@/components/site/JsonLd";
 import { AppCta } from "@/components/site/AppCta";
@@ -45,6 +46,9 @@ export function AmountPage(props: {
           </li>
         ))}
       </ul>
+      <p className="mx-auto mt-4 max-w-[1240px] px-5 text-[0.8125rem] leading-relaxed text-muted sm:px-8">
+        Guidance only, using {TAX_YEAR} HMRC rates and thresholds. Your own circumstances may change the figures, so check anything important with HMRC or an accountant.
+      </p>
 
       <div className="mx-auto mt-20 grid max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-16 px-5 sm:px-8 lg:mt-28 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-20">
         <article className="min-w-0">{props.children}</article>
