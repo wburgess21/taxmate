@@ -7,6 +7,7 @@ import { ORG_ID, WEBSITE_ID } from "@/lib/schema";
 import { InnerPage, PageHeading } from "@/components/site/InnerPage";
 import { JsonLd } from "@/components/site/JsonLd";
 import { AppCta } from "@/components/site/AppCta";
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 
 const Y = RULES.taxYear;
 const title = `UK Tax Rates and Thresholds ${Y}`;
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} · TaxMate` },
   description,
   alternates: { canonical: "/tax-rates" },
-  openGraph: { title, description, url: "/tax-rates", type: "article" },
+  openGraph: { title, description, url: "/tax-rates", type: "article", images: DEFAULT_OG_IMAGES },
 };
 
 type Table = { head: string[]; rows: (string | number)[][]; note?: string };
