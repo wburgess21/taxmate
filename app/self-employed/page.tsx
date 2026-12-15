@@ -7,7 +7,7 @@ import { AmountIndex } from "@/components/amounts/AmountIndex";
 
 const Y = RULES.taxYear;
 const title = `Self-Employed Profit After Tax ${Y}: What You Keep and What to Set Aside`;
-const description = `What sole traders keep from every profit from £10,000 to £200,000 in ${Y}: Income Tax, Class 4 National Insurance, how much to set aside each month and when payments on account are due.`;
+const description = `What sole traders keep from £10,000 to £200,000 of profit in ${Y}, with monthly Income Tax and Class 4 NI estimates and separate payment dates.`;
 
 export const metadata: Metadata = {
   title: { absolute: `${title} · TaxMate` },
@@ -23,7 +23,7 @@ export default function Profits() {
       listName={`Self-employed profit after tax ${Y}`}
       kicker={`${PROFITS.length} profits · ${Y}`}
       h1={["Self-employed profit", "after tax."]}
-      lede="Each card shows the tax to put aside each month. Pick your profit to see what you keep, where the tax goes and when HMRC wants it."
+      lede={`Each card shows the monthly equivalent of ${Y} Income Tax and Class 4 NI only. Pick your profit to see what you keep and when payments to HMRC are due, including any advance payments for next year.`}
       amounts={PROFITS}
       path={profitPath}
       itemName={(p) => `${gbp(p)} profit after tax`}

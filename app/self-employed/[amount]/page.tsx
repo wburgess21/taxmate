@@ -49,7 +49,7 @@ export default async function ProfitPage({ params }: Props) {
       tiles={[
         [gbp(f.keep), "You keep a year"],
         [gbp(f.keep / 12), "A month"],
-        [gbp(f.total / 12), "To set aside a month"],
+        [gbp(f.total / 12), "Monthly Income Tax + Class 4 NI"],
         [pct(f.effective, 1), "Of your profit goes in tax and NI"],
       ]}
       nearby={{
