@@ -1,7 +1,7 @@
 export const SITE_URL = "https://www.taxmate-app.com";
 export const APP_STORE_ID = "6757307991";
 export const APP_STORE_URL = `https://apps.apple.com/gb/app/taxmate-home-office-tax/id${APP_STORE_ID}`;
-export const CONTACT_EMAIL = "taxmateapp@outlook.com";
+export const CONTACT_EMAIL = "hello@taxmate-app.com";
 export const TAX_YEAR = "2026/27";
 
 /**
