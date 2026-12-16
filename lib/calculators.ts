@@ -112,8 +112,8 @@ export const CALCULATORS: CalculatorPage[] = [
     name: "Combined income",
     h1: ["Salary plus", "side income."],
     title: `Side Hustle Tax Calculator ${Y}: Salary and Self-Employed Income`,
-    description: `Work out the tax on self-employed income when you also have a job. See what PAYE covers, what you’ll owe through Self Assessment, and your top tax rate for ${Y}.`,
-    lede: "Have a job and a side business? See how much extra tax your profit brings, and what you’ll pay through Self Assessment.",
+    description: `Work out the tax on self-employed income when you also have a job. Estimate your extra Income Tax and Class 4 National Insurance and see your top tax rate for ${Y}.`,
+    lede: "Have a job and a side business? Estimate the extra Income Tax and Class 4 National Insurance on your profit.",
     body: [
       {
         h: "How a salary and a side business are taxed together",
