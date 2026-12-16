@@ -310,6 +310,11 @@ export function parseMtdIncome(raw: string) {
   return Number.isSafeInteger(pence) ? pence / 100 : undefined;
 }
 
+/** The highest threshold one income figure is over, for pages that show a single amount. Say which return it applies to. */
+export function mtdThreshold(qualifyingIncome: number) {
+  return RULES.mtd.find((m) => qualifyingIncome > m.over) ?? null;
+}
+
 /** Return the earliest known start and any returns that could still change it. */
 export function mtdStart(incomeByYear: Partial<Record<MtdTaxYear, number>>) {
   const missing: MtdTaxYear[] = [];

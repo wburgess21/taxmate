@@ -78,7 +78,7 @@ export function MtdCalculator() {
           value: `6 April ${rule.from}`,
           strong: match?.from === rule.from,
         }))} />
-        <Note>HMRC uses the earliest return that crosses its own threshold. Employment income and pensions don’t count. This checker does not assess exemptions.</Note>
+        <Note>HMRC uses the earliest return that crosses its own threshold. Employment income and pensions don’t count, and this checker doesn’t assess exemptions. Once you’re in, you keep digital records in compatible software, send a quarterly update to HMRC, and file your return through the same software by 31 January.</Note>
       </>}
     />
   );

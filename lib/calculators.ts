@@ -336,7 +336,7 @@ export const CALCULATORS: CalculatorPage[] = [
     name: "Making Tax Digital",
     h1: ["Making Tax Digital", "checker."],
     title: "Making Tax Digital for Income Tax Checker: When Do I Start?",
-    description: `Find out when Making Tax Digital for Income Tax applies to you. Compare the qualifying income on each tax return with its own threshold to check your start date.`,
+    description: `Find out when Making Tax Digital for Income Tax applies to you. Qualifying income over £50,000 on your 2024/25 return means April 2026, over £30,000 on 2025/26 means April 2027, and over £20,000 on 2026/27 means April 2028.`,
     lede: "Sole trader or landlord? Check when you’ll need to keep digital records and send quarterly updates to HMRC.",
     body: [
       {
