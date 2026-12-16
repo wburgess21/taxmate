@@ -64,10 +64,10 @@ export function profitFacts(profit: number) {
 
 const money = (n: number) => gbp(n, n % 1 !== 0);
 
-/** The one-sentence answer, used as the lede, the meta description and in llms.txt. */
+/** The short answer, used as the lede, the meta description and in llms.txt. */
 export function profitAnswer(f: ProfitFacts) {
   if (f.total === 0) return `With ${gbp(f.profit)} of self-employed profit in ${RULES.taxYear} you pay no Income Tax or Class 4 National Insurance, so you keep all of it. You still need to register for Self Assessment if your turnover is over ${gbp(RULES.tradingAllowance)}.`;
-  return `With ${gbp(f.profit)} of self-employed profit in England, Wales or Northern Ireland you keep ${money(f.keep)} in ${RULES.taxYear}, after ${money(f.tax)} Income Tax and ${money(f.ni)} Class 4 National Insurance. Set aside ${gbp(f.total / 12)} a month, ${pct(f.effective, 1)} of your profit, for the bill.`;
+  return `With ${gbp(f.profit)} of self-employed profit in England, Wales or Northern Ireland you keep ${money(f.keep)} in ${RULES.taxYear}, after ${money(f.tax)} Income Tax and ${money(f.ni)} Class 4 National Insurance. Those two costs average ${gbp(f.total / 12)} a month, excluding student loan repayments and any advance payments for next year.`;
 }
 
 /** Plain-English notes for where this profit sits, written from the figures. */
@@ -111,7 +111,7 @@ export function profitNotes(f: ProfitFacts): { h: string; p: string[] }[] {
       p: f.poa.needed
         ? [
             `The ${RULES.taxYear} bill is due by ${BILL_DUE.january}. Because it’s over ${gbp(RULES.paymentsOnAccount.minimumBill)}, HMRC also asks for payments on account towards the next year: two of ${gbp(f.poa.each)}, each half this year’s bill.`,
-            `In your first year that means paying ${gbp(f.poa.firstJanuary)} on ${BILL_DUE.january} (the bill plus the first payment on account), then ${gbp(f.poa.each)} on ${BILL_DUE.july}. Putting ${gbp(f.total / 12)} a month aside from the start of the tax year covers it.`,
+            `If you haven’t already made payments on account for ${RULES.taxYear}, that means paying ${gbp(f.poa.firstJanuary)} on ${BILL_DUE.january} (the bill plus the first advance payment), then ${gbp(f.poa.each)} on ${BILL_DUE.july}. Saving ${gbp(f.total / 12)} a month from 6 April ${RULES.startYear} still covers it: by ${BILL_DUE.january} that’s 22 months, about ${gbp(Math.round(f.total / 12) * 22)}, more than the ${gbp(f.poa.firstJanuary)} due. Keep saving the same amount and it keeps pace with each year’s bill and advance payments.`,
           ]
         : [`The ${RULES.taxYear} bill of ${money(f.total)} is due in one payment by ${BILL_DUE.january}. It’s under ${gbp(RULES.paymentsOnAccount.minimumBill)}, so there are no payments on account.`],
     });
@@ -144,7 +144,7 @@ export function profitFaq(f: ProfitFacts) {
   const p = gbp(f.profit);
   return [
     { q: `How much tax do I pay on ${p} self-employed profit?`, a: f.total ? `${money(f.tax)} Income Tax and ${money(f.ni)} Class 4 National Insurance in ${RULES.taxYear}: ${money(f.total)} in all, or ${pct(f.effective, 1)} of your profit, in England, Wales and Northern Ireland. In Scotland it’s ${money(f.scotland.total)}.` : `None. ${p} is within the Personal Allowance and below the Class 4 threshold.` },
-    { q: `How much should I set aside for tax on ${p} profit?`, a: f.total ? `${gbp(f.total / 12)} a month, or ${pct(f.effective, 1)} of your profit. ${f.poa.needed ? `In your first year, set aside more: payments on account mean ${gbp(f.poa.firstJanuary)} is due on ${BILL_DUE.january}.` : ""}`.trim() : "Nothing for Income Tax or Class 4, but keep records and file your return if your turnover is over £1,000." },
+    { q: `How much should I set aside for tax on ${p} profit?`, a: f.total ? `About ${gbp(f.total / 12)} a month, or ${pct(f.effective, 1)} of your profit, for ${RULES.taxYear} Income Tax and Class 4 NI only. This excludes student loan repayments.${f.poa.needed ? ` If you haven’t already made payments on account for ${RULES.taxYear}, the first advance payment towards next year brings the January total to ${gbp(f.poa.firstJanuary)} on ${BILL_DUE.january}, before any student loan repayment.` : ""}` : "Nothing for Income Tax or Class 4, but keep records and file your return if your turnover is over £1,000." },
     { q: `Do I keep more self-employed or employed on ${p}?`, a: f.employee.diff === 0 ? `The same: at ${p} neither pays tax or National Insurance.` : `Self-employed, by ${gbp(Math.abs(f.employee.diff))} a year, because Class 4 National Insurance (6%) is lower than employee National Insurance (8%). An employee on ${p} takes home ${money(f.employee.keep)}; you keep ${money(f.keep)}, but you have no holiday pay, sick pay or employer pension.` },
     { q: `Will I make payments on account on ${p} profit?`, a: f.poa.needed ? `Yes. Your bill is over ${gbp(RULES.paymentsOnAccount.minimumBill)}, so HMRC asks for two payments on account of ${gbp(f.poa.each)} each, due ${BILL_DUE.january} and ${BILL_DUE.july}.` : `No. Your bill is under ${gbp(RULES.paymentsOnAccount.minimumBill)}, so you pay it in one go by ${BILL_DUE.january}.` },
     { q: `How much do business expenses save on ${p} profit?`, a: f.expenseSaving ? `Every £1,000 of allowable expenses saves you ${gbp(f.expenseSaving)} in Income Tax and Class 4 National Insurance, so it really costs you ${gbp(1_000 - f.expenseSaving)}.` : `At ${p} you pay no tax, so expenses don’t save any. Recording them still matters if your profit changes.` },

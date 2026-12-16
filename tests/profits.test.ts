@@ -18,6 +18,25 @@ test("£30,000 matches the app's fixture", () => {
 
 test("£50,270 matches the app's fixture", () => near(profitFacts(50_270).total, 9_802));
 
+test("Monthly tax wording separates the current year from the first January payment", () => {
+  for (const [profit, monthly, january] of [[30_000, "£378", "£6,798"], [17_000, "£96", "£1,728"]] as const) {
+    const f = profitFacts(profit);
+    assert.ok(profitAnswer(f).includes(`${monthly} a month, excluding student loan repayments and any advance payments`));
+    const timing = profitNotes(f).find(({ h }) => h === "When you pay")?.p.join(" ");
+    assert.ok(timing?.includes(`${january} on 31 January 2028`));
+    assert.ok(timing?.includes("still covers it"));
+    assert.ok(profitFacts(profit).total / 12 * 22 > profitFacts(profit).poa.firstJanuary);
+    const savings = profitFaq(f).find(({ q }) => q.startsWith("How much should I set aside"))?.a;
+    assert.ok(savings?.includes(`${monthly} a month`));
+    assert.ok(savings?.includes(`${january} on 31 January 2028`));
+  }
+
+  const f = profitFacts(16_000);
+  assert.equal(f.poa.needed, false);
+  assert.match(profitNotes(f).find(({ h }) => h === "When you pay")?.p.join(" ") ?? "", /no payments on account/);
+  assert.doesNotMatch(profitFaq(f).find(({ q }) => q.startsWith("How much should I set aside"))?.a ?? "", /first advance payment/);
+});
+
 test("£110,000 matches the app's fixtures and is in the trap", () => {
   const f = profitFacts(110_000);
   near(f.tax, 33_432);
