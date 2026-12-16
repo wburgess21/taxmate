@@ -3,7 +3,7 @@
  * should I set aside" with real figures from lib/taxRules.ts. Pure functions, shared by the page, its metadata,
  * llms.txt and the tests.
  */
-import { RULES, expenseSaving, gbp, mtdStart, paymentsOnAccount, pct, pensionRelief, selfEmployedTax, studentLoan, takeHomePay } from "./taxRules.ts";
+import { RULES, expenseSaving, gbp, mtdThreshold, paymentsOnAccount, pct, pensionRelief, selfEmployedTax, studentLoan, takeHomePay } from "./taxRules.ts";
 import { SALARIES } from "./salaries.ts";
 
 /** The same amounts as the salary pages, so each profit page can point at the matching salary page. */
@@ -53,7 +53,7 @@ export function profitFacts(profit: number) {
     poa: { needed: poa.needed, each: poa.each, firstJanuary: r.total + poa.each },
     /** £1,000 paid into a personal pension: the provider adds basic rate relief, and any higher rate relief is claimed back. */
     pension: { gross: pension.gross, relief: pension.totalRelief, cost: pension.realCost },
-    mtd: mtdStart(profit),
+    mtd: mtdThreshold(profit),
     loans,
     childBenefitShare: Math.min(1, Math.max(0, profit - RULES.childBenefitCharge.from) / (RULES.childBenefitCharge.to - RULES.childBenefitCharge.from)),
     prev: i > 0 ? PROFITS[i - 1] : null,

@@ -14,5 +14,5 @@ export const SHARE_FACTS: Record<string, { heading: string; rows: [string, strin
   "pension-contribution": { heading: "Tax relief on pensions", rows: [["Basic rate", pct(RULES.pensions.basicRelief)], ["Higher rate", pct(RULES.bands.rUK[1][1])], ["Annual allowance", gbp(RULES.pensions.annualAllowance)]] },
   "payments-on-account": { heading: "Self Assessment dates", rows: [["Balance + 1st payment", "31 Jan"], ["2nd payment", "31 Jul"], ["Needed from a bill of", gbp(RULES.paymentsOnAccount.minimumBill)]] },
   vat: { heading: "VAT at a glance", rows: [["Standard rate", pct(RULES.vat.standard)], ["Reduced rate", pct(RULES.vat.reduced)], ["Register over", gbp(RULES.vat.registration)]] },
-  "making-tax-digital": { heading: "Required from", rows: RULES.mtd.map((m) => [`Over ${gbp(m.over)}`, `April ${m.from}`] as [string, string]) },
+  "making-tax-digital": { heading: "Required from", rows: RULES.mtd.map((m) => [`${m.basedOn}: over ${gbp(m.over)}`, `April ${m.from}`] as [string, string]) },
 };
