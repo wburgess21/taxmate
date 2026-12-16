@@ -111,7 +111,7 @@ export function profitNotes(f: ProfitFacts): { h: string; p: string[] }[] {
       p: f.poa.needed
         ? [
             `The ${RULES.taxYear} bill is due by ${BILL_DUE.january}. Because it’s over ${gbp(RULES.paymentsOnAccount.minimumBill)}, HMRC also asks for payments on account towards the next year: two of ${gbp(f.poa.each)}, each half this year’s bill.`,
-            `If you haven’t already made payments on account for ${RULES.taxYear}, that means paying ${gbp(f.poa.firstJanuary)} on ${BILL_DUE.january} (the bill plus the first advance payment), then ${gbp(f.poa.each)} on ${BILL_DUE.july}. Saving ${gbp(f.total / 12)} a month for 12 months sets aside roughly this year’s Income Tax and Class 4 NI only, not the full January payment.`,
+            `If you haven’t already made payments on account for ${RULES.taxYear}, that means paying ${gbp(f.poa.firstJanuary)} on ${BILL_DUE.january} (the bill plus the first advance payment), then ${gbp(f.poa.each)} on ${BILL_DUE.july}. Saving ${gbp(f.total / 12)} a month from 6 April ${RULES.startYear} still covers it: by ${BILL_DUE.january} that’s 22 months, about ${gbp(Math.round(f.total / 12) * 22)}, more than the ${gbp(f.poa.firstJanuary)} due. Keep saving the same amount and it keeps pace with each year’s bill and advance payments.`,
           ]
         : [`The ${RULES.taxYear} bill of ${money(f.total)} is due in one payment by ${BILL_DUE.january}. It’s under ${gbp(RULES.paymentsOnAccount.minimumBill)}, so there are no payments on account.`],
     });

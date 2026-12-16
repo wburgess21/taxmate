@@ -24,7 +24,8 @@ test("Monthly tax wording separates the current year from the first January paym
     assert.ok(profitAnswer(f).includes(`${monthly} a month, excluding student loan repayments and any advance payments`));
     const timing = profitNotes(f).find(({ h }) => h === "When you pay")?.p.join(" ");
     assert.ok(timing?.includes(`${january} on 31 January 2028`));
-    assert.ok(timing?.includes("not the full January payment"));
+    assert.ok(timing?.includes("still covers it"));
+    assert.ok(profitFacts(profit).total / 12 * 22 > profitFacts(profit).poa.firstJanuary);
     const savings = profitFaq(f).find(({ q }) => q.startsWith("How much should I set aside"))?.a;
     assert.ok(savings?.includes(`${monthly} a month`));
     assert.ok(savings?.includes(`${january} on 31 January 2028`));
