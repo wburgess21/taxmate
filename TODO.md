@@ -2,7 +2,7 @@
 
 Things only you can do (accounts, settings, content and decisions) to get the most from the marketing work on this site. Claude updates this list as changes land: tick items off as you go, and anything new is added at the top of its section.
 
-_Last updated: 4 November 2026_
+_Last updated: 10 December 2026_
 
 ## 1. Before you merge
 
@@ -15,7 +15,6 @@ _Last updated: 4 November 2026_
 - [ ] **App Store campaign token.** In App Store Connect, open Analytics for TaxMate and find the campaign link generator (under Acquisition or Sources → Campaigns, depending on the layout). Copy the `pt=` value into Vercel → Settings → Environment Variables as `NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN`, then redeploy. Installs by button (`home-hero`, `nav`, `calc-vat-result`, and so on) then appear under Sources in App Store Connect after a day or two.
 - [ ] **Vercel Analytics events.** You're on Pro, so custom events work. After deploying, check Vercel → Analytics → Events for `App Store click` (with `placement` and `path`) and `QR shown`.
 - [ ] **Google Search Console.** Add `https://www.taxmate-app.com` as a property and choose the HTML tag method. Put the `content="…"` value in Vercel as `GOOGLE_SITE_VERIFICATION`, redeploy, click Verify, then submit `https://www.taxmate-app.com/sitemap.xml`.
-- [ ] **Bing Webmaster Tools** (Bing also powers Copilot and ChatGPT search). Import from Search Console, or use the meta tag and set `BING_SITE_VERIFICATION`. Submit the sitemap there too.
 - [ ] Optional: turn on **Vercel Speed Insights** to track Core Web Vitals on the new pages.
 
 ## 3. Search and agents (5 minutes, after deploying)
@@ -63,6 +62,7 @@ The calculators match the app's rules and pass its own worked examples (`npm tes
 
 ## Done
 
+- [x] Verified the site in Bing Webmaster Tools (10 December 2026).
 - [x] Confirmed the 20p bicycle mileage rate on GOV.UK (4 November 2026).
 - [x] Checked the remaining facts against official and trusted sources (4 November 2026).
 - [x] Gave Claude access to the iOS repo, so the web calculators could be checked against the app (4 November 2026).

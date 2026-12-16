@@ -7,6 +7,7 @@ import { InnerPage, PageHeading } from "@/components/site/InnerPage";
 import { JsonLd } from "@/components/site/JsonLd";
 import { AppCta } from "@/components/site/AppCta";
 import { CalcCard } from "@/components/site/CalcCard";
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 
 const description = `Free UK tax calculators for ${TAX_YEAR}: take-home pay, self-employed tax, side income, working from home, expenses, mileage, pension relief, payments on account, VAT and Making Tax Digital.`;
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: `Free UK Tax Calculators ${TAX_YEAR}`,
   description,
   alternates: { canonical: "/calculators" },
-  openGraph: { title: `Free UK Tax Calculators ${TAX_YEAR} · TaxMate`, description, url: "/calculators" },
+  openGraph: { title: `Free UK Tax Calculators ${TAX_YEAR} · TaxMate`, description, url: "/calculators", images: DEFAULT_OG_IMAGES },
 };
 
 export default function Calculators() {

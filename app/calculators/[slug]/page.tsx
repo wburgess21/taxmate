@@ -58,7 +58,7 @@ export default async function CalculatorPage({ params }: Props) {
         </article>
         <aside className="lg:sticky lg:top-28 lg:self-start" aria-labelledby="related-heading">
           <h2 id="related-heading" className="kicker">Related calculators</h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-1">
             {related.map((r) => <li key={r.slug}><CalcCard calc={r} compact /></li>)}
           </ul>
         </aside>

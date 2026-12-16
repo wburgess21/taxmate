@@ -35,7 +35,7 @@ export function Nav() {
             <Link key={l.href} href={l.href} className="nav-link">{l.label}</Link>
           ))}
         </div>
-        <a href={appStoreUrl("nav")} data-cta="nav" target="_blank" rel="noopener noreferrer" className="btn-primary nav-cta ml-2 !min-h-10 !px-4 !text-[0.9375rem]">
+        <a href={appStoreUrl("nav")} data-cta="nav" target="_blank" rel="noopener noreferrer" className="btn-primary nav-cta ml-2 !min-h-10 !px-4 !text-[0.9375rem] max-[359px]:ml-0.5 max-[359px]:!px-3">
           {/* On hover the button widens and the hero's coins slide in, playing the home logo's spin as they arrive. */}
           <span className="nav-cta-coin" aria-hidden><SpinCoins className="h-[1.15em] w-[1.15em]" /></span>
           Get the app

@@ -35,6 +35,14 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // /open links open the iOS app when it's installed (app/.well-known/apple-app-site-association); everyone else lands
+  // on the matching page of the site.
+  async redirects() {
+    return [
+      { source: "/open", destination: "/", permanent: false },
+      { source: "/open/:path*", destination: "/:path*", permanent: false },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

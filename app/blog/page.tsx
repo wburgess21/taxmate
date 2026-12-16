@@ -5,6 +5,7 @@ import { AppCta } from "@/components/site/AppCta";
 import { PostCard } from "@/components/blog/PostCard";
 import { BlogEmpty } from "@/components/blog/BlogEmpty";
 import { CategoryNav } from "@/components/blog/CategoryNav";
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 
 export const revalidate = 3600;
 
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Guides to UK tax",
     description,
     alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
-    openGraph: { title: "Guides to UK tax · TaxMate", description, url: "/blog" },
+    openGraph: { title: "Guides to UK tax · TaxMate", description, url: "/blog", images: DEFAULT_OG_IMAGES },
     // An empty blog is thin content; keep it out of search until there's something to read.
     robots: posts.length ? undefined : { index: false, follow: true },
   };

@@ -5,6 +5,7 @@ import { InnerPage, PageHeading } from "@/components/site/InnerPage";
 import { AppCta } from "@/components/site/AppCta";
 import { PostCard } from "@/components/blog/PostCard";
 import { CategoryNav } from "@/components/blog/CategoryNav";
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getCategory((await params).category);
   if (!c) return {};
   const description = c.description ?? `TaxMate guides on ${c.title.toLowerCase()}.`;
-  return { title: `${c.title} guides`, description, alternates: { canonical: `/blog/category/${c.slug}` }, openGraph: { title: `${c.title} guides · TaxMate`, description } };
+  return { title: `${c.title} guides`, description, alternates: { canonical: `/blog/category/${c.slug}` }, openGraph: { title: `${c.title} guides · TaxMate`, description, images: DEFAULT_OG_IMAGES } };
 }
 
 export default async function CategoryPage({ params }: Props) {

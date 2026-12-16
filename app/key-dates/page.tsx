@@ -5,6 +5,7 @@ import { KeyDatesList } from "@/components/site/KeyDatesList";
 import { SITE_URL, TAX_YEAR } from "@/lib/site";
 import { InnerPage, PageHeading } from "@/components/site/InnerPage";
 import { AppCta } from "@/components/site/AppCta";
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 
 /** Rebuilt daily so the countdown and the year ahead stay current. */
 export const revalidate = 86400;
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} · TaxMate` },
   description,
   alternates: { canonical: "/key-dates" },
-  openGraph: { title, description, url: "/key-dates" },
+  openGraph: { title, description, url: "/key-dates", images: DEFAULT_OG_IMAGES },
 };
 
 const FEED = `${SITE_URL.replace(/^https?:/, "webcal:")}/key-dates.ics`;

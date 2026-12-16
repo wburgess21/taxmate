@@ -1987,6 +1987,22 @@ html[data-intro="flood"] .story-hero-copy > :nth-child(4) { transition-delay: 0.
 .data-table th.num {
   text-align: right;
 }
+/* Salary page figures: tighter columns on phones, so year and month fit beside the labels down to 320px. */
+@media (max-width: 639px) {
+  .data-table.figure-table th,
+  .data-table.figure-table td {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .data-table.figure-table th:first-child,
+  .data-table.figure-table td:first-child {
+    padding-left: 0;
+  }
+  .data-table.figure-table th:last-child,
+  .data-table.figure-table td:last-child {
+    padding-right: 0;
+  }
+}
 .data-table tbody tr:hover td {
   background: color-mix(in srgb, var(--tint, var(--tool-income)) 5%, transparent);
 }

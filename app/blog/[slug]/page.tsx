@@ -12,6 +12,7 @@ import { Faq } from "@/components/sections/Faq";
 import { PostBody, headings } from "@/components/blog/PostBody";
 import { PostCard } from "@/components/blog/PostCard";
 import { SanityImg } from "@/components/blog/SanityImg";
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: `/blog/${p.slug}` },
     robots: p.noindex ? { index: false, follow: true } : undefined,
-    openGraph: { type: "article", title, description, url: `/blog/${p.slug}`, publishedTime: p.publishedAt, modifiedTime: p.updatedAt ?? p.publishedAt, ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: p.mainImage?.alt }] } : {}) },
+    openGraph: { type: "article", title, description, url: `/blog/${p.slug}`, publishedTime: p.publishedAt, modifiedTime: p.updatedAt ?? p.publishedAt, images: image ? [{ url: image, width: 1200, height: 630, alt: p.mainImage?.alt }] : DEFAULT_OG_IMAGES },
     twitter: { card: "summary_large_image", title, description, ...(image ? { images: [image] } : {}) },
   };
 }
