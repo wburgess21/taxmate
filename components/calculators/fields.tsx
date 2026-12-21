@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { readCalculatorLink, type CalculatorValues } from "@/lib/calculatorLinks";
 
 /** Parses what people type for money: "£45,000", "45k", "1.5m", " 300 ". */
 export function parseAmount(s: string) {
@@ -179,43 +180,23 @@ export function Note({ children }: { children: ReactNode }) {
   return <p className="text-[0.8125rem] leading-relaxed text-muted">{children}</p>;
 }
 
-/**
- * State mirrored in the address bar, so a result can be shared or bookmarked (`?salary=45000&region=scotland`).
- * The page renders with the defaults first and picks the address bar up after hydration.
- */
-export function useQueryState<T extends Record<string, string | number | string[]>>(defaults: T) {
+/** Local form state, with one-time hydration from explicitly shared or legacy links. */
+export function useQueryState<T extends CalculatorValues>(defaults: T) {
   const [state, setState] = useState<T>(defaults);
-  const ready = useRef(false);
+  const hydrated = useRef(false);
   useEffect(() => {
-    const q = new URLSearchParams(location.search);
-    const next = { ...defaults };
-    for (const k of Object.keys(defaults) as (keyof T & string)[]) {
-      const raw = q.get(k);
-      if (raw === null) continue;
-      const d = defaults[k];
-      (next as Record<string, unknown>)[k] = Array.isArray(d) ? raw.split(",").filter(Boolean) : typeof d === "number" ? Math.max(0, Number(raw) || 0) : raw;
+    if (hydrated.current) return;
+    hydrated.current = true;
+    const href = location.href;
+    const { values, cleanHref } = readCalculatorLink(href, defaults);
+    if (cleanHref !== href) {
+      history.replaceState(history.state, "", cleanHref);
+      // Read a shared link only once after hydration, not when a field changes.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setState(values);
     }
-    // Reading the address bar once, after hydration, is the point here.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setState(next);
-    ready.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => {
-    if (!ready.current) return;
-    const t = setTimeout(() => {
-      const q = new URLSearchParams(location.search);
-      for (const [k, v] of Object.entries(state)) {
-        const s = Array.isArray(v) ? v.join(",") : String(v);
-        if (s === (Array.isArray(defaults[k]) ? (defaults[k] as string[]).join(",") : String(defaults[k]))) q.delete(k);
-        else q.set(k, s);
-      }
-      const url = `${location.pathname}${q.size ? `?${q}` : ""}${location.hash}`;
-      history.replaceState(history.state, "", url);
-    }, 300);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state]);
   const set = <K extends keyof T>(k: K) => (v: T[K]) => setState((s) => ({ ...s, [k]: v }));
   return [state, set] as const;
 }

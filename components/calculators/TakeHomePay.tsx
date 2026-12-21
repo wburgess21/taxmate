@@ -13,6 +13,7 @@ export function TakeHomePayCalculator() {
   const taper = s.salary - r.pension > RULES.allowanceTaperFrom && s.salary - r.pension < 125_140;
   return (
     <Calc
+      shareValues={s}
       inputs={<>
         <NumberField name="salary" label="Salary before tax" hint="Your annual pay, including any regular bonus." value={s.salary} onChange={set("salary")} />
         <Segmented name="region" label="Where you pay tax" value={s.region} onChange={set("region")} options={REGIONS} />

@@ -29,6 +29,7 @@ export function TaxSavingsCalculator() {
   const months = useMonthsTo(JAN);
   return (
     <Calc
+      shareValues={s}
       inputs={<>
         <NumberField name="bill" label={`Your ${prev} Self Assessment bill`} hint="Income Tax and Class 4 NI on your return, after tax already taken through PAYE." value={s.bill} onChange={set("bill")} />
         <NumberField name="paid" label={`Payments on account already made for ${prev}`} hint="What you paid in January and July towards this bill. Enter 0 if none." value={s.paid} onChange={set("paid")} />

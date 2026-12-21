@@ -15,6 +15,7 @@ export function VatCalculator() {
   return (
     <div className="grid gap-6">
       <Calc
+        shareValues={s}
         inputs={<>
           <Segmented name="mode" label="I want to" value={s.mode} onChange={set("mode")} options={[["add", "Add VAT"], ["remove", "Remove VAT"]]} />
           <NumberField name="amount" label={s.mode === "add" ? "Price before VAT" : "Price including VAT"} value={s.amount} onChange={set("amount")} />

@@ -10,6 +10,7 @@ export function CombinedIncomeCalculator() {
   const r = combinedIncome(s.salary, s.profit, s.region);
   return (
     <Calc
+      shareValues={s}
       inputs={<>
         <NumberField name="salary" label="Salary from your job" hint="Taxed through PAYE before it reaches you." value={s.salary} onChange={set("salary")} />
         <NumberField name="profit" label="Self-employed profit" hint="Turnover from your side business, minus allowable expenses." value={s.profit} onChange={set("profit")} />

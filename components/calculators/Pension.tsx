@@ -16,6 +16,7 @@ export function PensionCalculator() {
   } : null;
   return (
     <Calc
+      shareValues={s}
       card={card}
       inputs={<>
         <NumberField name="income" label="Your taxable income" hint="Salary, profit and other income for the year, before tax." value={s.income} onChange={set("income")} />

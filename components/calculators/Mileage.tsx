@@ -27,6 +27,7 @@ export function MileageCalculator() {
   } : null;
   return (
     <Calc
+      shareValues={s}
       card={card}
       inputs={<>
         <Segmented name="work" label="You drive for" value={s.work} onChange={set("work")} options={[["self", "My own business"], ["employee", "My employer"]]} />
