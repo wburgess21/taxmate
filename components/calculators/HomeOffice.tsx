@@ -34,6 +34,7 @@ export function HomeOfficeCalculator() {
   } : null;
   return (
     <Calc
+      shareValues={s}
       card={card}
       inputs={<>
         <p className="kicker -mb-2">Your work at home</p>

@@ -9,6 +9,7 @@ export function ExpensesCalculator() {
   const { saving, realCost, loss, wipesOut } = expenseSaving(s.profit, s.cost, s.region);
   return (
     <Calc
+      shareValues={s}
       inputs={<>
         <NumberField name="cost" label="What the expense costs" hint="A laptop, software, travel, training: anything used wholly for your business." value={s.cost} onChange={set("cost")} />
         <NumberField name="profit" label="Your profit before this expense" value={s.profit} onChange={set("profit")} />

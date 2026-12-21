@@ -11,6 +11,7 @@ export function SelfEmployedCalculator() {
   const share = s.turnover ? r.total / s.turnover : 0;
   return (
     <Calc
+      shareValues={s}
       inputs={<>
         <NumberField name="turnover" label="Turnover" hint="Everything your business earned in the tax year, before costs." value={s.turnover} onChange={set("turnover")} />
         <NumberField name="expenses" label="Allowable expenses" hint="Business costs you can claim. If they’re under £1,000, the trading allowance may suit you better." value={s.expenses} onChange={set("expenses")} />

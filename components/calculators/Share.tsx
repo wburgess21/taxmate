@@ -1,5 +1,7 @@
 "use client";
 
+import { calculatorShareLink, type CalculatorValues } from "@/lib/calculatorLinks";
+
 import { useEffect, useId, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Check, Download, ImageIcon, Link2, Mail, Share, X as Close } from "lucide-react";
@@ -39,8 +41,6 @@ const withFigures = (figures: boolean) => (figures ? "with figures" : "no figure
 /** A share sheet closed without sending rejects with AbortError; anything else is a real failure. */
 const cancelled = (e: unknown) => e instanceof DOMException && e.name === "AbortError";
 
-/** The calculator page's own address, with the inputs in it only when the person asks for that. */
-const shareUrl = (figures: boolean) => (figures ? location.href : `${location.origin}${location.pathname}`);
 const enc = encodeURIComponent;
 
 /**
@@ -48,7 +48,7 @@ const enc = encodeURIComponent;
  * common places, or hand it to the device's own share sheet. Figures stay out of the link unless switched on, as the
  * site promises that nothing entered leaves the browser.
  */
-export function ShareMenu({ headline, shareText, onImage }: { headline: string; shareText: string; onImage?: () => void }) {
+export function ShareMenu({ headline, shareText, shareValues, onImage }: { headline: string; shareText: string; shareValues?: CalculatorValues; onImage?: () => void }) {
   const [open, setOpen] = useState(false);
   const [figures, setFigures] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -83,12 +83,13 @@ export function ShareMenu({ headline, shareText, onImage }: { headline: string; 
   // The message goes in the post or chat; the headline names it where there is a title (email subject, share sheet).
   const text = shareText;
   const title = `${headline} · TaxMate`;
-  const link = open ? shareUrl(figures) : "";
+  const shareUrl = () => calculatorShareLink(location.href, figures ? shareValues : undefined);
+  const link = open ? shareUrl() : "";
   const sent = (method: string) => trackShare("Share link", `${method}, ${withFigures(figures)}`);
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(shareUrl(figures));
+      await navigator.clipboard.writeText(shareUrl());
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
       sent("copy");
@@ -97,7 +98,7 @@ export function ShareMenu({ headline, shareText, onImage }: { headline: string; 
 
   async function more() {
     try {
-      await navigator.share({ title, text, url: shareUrl(figures) });
+      await navigator.share({ title, text, url: shareUrl() });
       sent("device");
       setOpen(false);
     } catch (e) {

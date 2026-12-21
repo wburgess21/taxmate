@@ -62,6 +62,7 @@ export function MtdCalculator() {
 
   return (
     <Calc
+      shareValues={s}
       inputs={<>
         <p className="field-hint">For each return, enter your gross self-employment turnover plus gross property income, before expenses. Enter £0 if you had none. Leave a year blank if you don’t know.</p>
         {legacyFigures && !anyEntered && (

@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { appStoreUrl } from "@/lib/site";
 import { SpinCoins } from "@/components/site/SpinCoins";
 import type { ReactNode } from "react";
+import type { CalculatorValues } from "@/lib/calculatorLinks";
 import type { Region } from "@/lib/taxRules";
 import { ShareImageButton, ShareImageDialog, ShareMenu, type ShareCard } from "./Share";
 
@@ -28,7 +29,7 @@ export function CalcProvider({ children, ...info }: CalcInfo & { children: React
  * on in the app, at the moment it's most useful. `card`, when a calculator has a result worth posting, adds a shareable
  * image of it.
  */
-export function Calc({ inputs, results, cta = true, card }: { inputs: ReactNode; results: ReactNode; cta?: boolean; card?: ShareCard | null }) {
+export function Calc({ inputs, results, cta = true, card, shareValues }: { inputs: ReactNode; results: ReactNode; cta?: boolean; card?: ShareCard | null; shareValues?: CalculatorValues }) {
   const ctx = useContext(CalcContext);
   const [imageOpen, setImageOpen] = useState(false);
   const pane = useRef<HTMLDivElement>(null);
@@ -40,7 +41,7 @@ export function Calc({ inputs, results, cta = true, card }: { inputs: ReactNode;
     <div className="surface-card calc">
       <div className="calc-inputs">{inputs}</div>
       <div ref={pane} className="calc-results" data-share={share || undefined}>
-        {share && <ShareMenu headline={ctx.headline} shareText={ctx.shareText} onImage={openImage} />}
+        {share && <ShareMenu headline={ctx.headline} shareText={ctx.shareText} shareValues={shareValues} onImage={openImage} />}
         {results}
         {share && card && <ShareImageButton onClick={() => { opener.current = "button"; setImageOpen(true); }} />}
         {share && card && (

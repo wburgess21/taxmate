@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SiteTelemetry } from "@/components/site/SiteTelemetry";
 import { RevealOnScroll } from "@/components/site/Reveal";
 import { ClickTracker } from "@/components/site/ClickTracker";
 import { HashScroll } from "@/components/site/HashScroll";
@@ -91,8 +90,7 @@ export default async function RootLayout({
         <RevealOnScroll />
         <ClickTracker />
         <HashScroll />
-        <Analytics />
-        <SpeedInsights />
+        <SiteTelemetry />
       </body>
     </html>
   );
