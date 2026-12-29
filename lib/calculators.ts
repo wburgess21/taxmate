@@ -270,24 +270,24 @@ export const CALCULATORS: CalculatorPage[] = [
   },
   {
     slug: "payments-on-account",
-    share: "Know what’s due on 31 January and 31 July, and what to put aside each month",
+    share: "Estimate your payments on 31 January and 31 July, and what to put aside each month",
     tool: "Tax Savings Planner",
     name: "Payments on account",
     h1: ["Payments on account", "planner."],
     title: `Payments on Account Calculator ${Y}: 31 January and 31 July`,
-    description: `Work out your Self Assessment payments on account and balancing payment for 31 January and 31 July, and how much to set aside each month.`,
-    lede: "Know exactly what’s due on 31 January and 31 July, and how much to put away each month to be ready.",
+    description: `Estimate your Self Assessment payments on account and Income Tax and Class 4 NI balancing payment for 31 January and 31 July.`,
+    lede: "Estimate your balancing payment and payments on account for Income Tax and Class 4 NI, and how much to set aside each month.",
     body: [
       {
         h: "What payments on account are",
         p: [
-          "They’re advance payments towards next year’s tax bill. Each one is half of your last Self Assessment bill, paid on 31 January and 31 July.",
-          `You don’t make them if your last bill was under ${gbp(RULES.paymentsOnAccount.minimumBill)}, or if more than 80% of your tax was already taken at source, for example through PAYE.`,
+          "They’re advance payments towards next year’s tax bill. Each is usually half of last year’s Income Tax and Class 4 NI after tax taken at source, paid on 31 January and 31 July if due.",
+          `You don’t make them if that amount was under ${gbp(RULES.paymentsOnAccount.minimumBill)}, or if more than 80% of your tax was already taken at source, for example through PAYE.`,
         ],
       },
       {
         h: "The balancing payment",
-        p: ["On 31 January you also pay whatever’s left of last year’s bill after your payments on account. In your first year of self-employment there were none, so January can include the whole bill plus the first payment on account for the new year."],
+        p: ["On 31 January, you also pay any remaining tax for last year after earlier payments on account. The full balancing payment may include student loan repayments and Capital Gains Tax, which are excluded from this estimate and from payments on account. January can include the balancing payment and a first payment on account for the new year, if due."],
       },
     ],
     faq: [

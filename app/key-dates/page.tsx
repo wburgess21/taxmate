@@ -40,7 +40,10 @@ export default function KeyDates() {
       <PageHeading kicker="The next 12 months" h1={["Tax deadlines,", "in your calendar."]} lede="Every HMRC date that matters for the year ahead. Subscribe once and they appear in your calendar, with a reminder a week before, and roll on to next year by themselves." />
 
       <div className="mx-auto mt-12 grid max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-6 px-5 sm:px-8 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
-        <KeyDatesList dates={dates.map((d) => ({ key: `${d.slug}-${d.at.getFullYear()}`, iso: `${d.at.getFullYear()}-${String(d.at.getMonth() + 1).padStart(2, "0")}-${String(d.at.getDate()).padStart(2, "0")}`, title: d.title, detail: d.detail, who: d.who, days: d.days }))} />
+        <div className="min-w-0">
+          <p className="mb-4 text-[0.875rem] leading-relaxed text-muted">Self Assessment payment deadlines do not change when they fall on a weekend or bank holiday. Most payment methods must reach HMRC by the preceding working day, so allow enough time. Faster Payments and eligible online card payments are exceptions. <a className="underline underline-offset-2 hover:text-foreground" href="https://www.gov.uk/pay-self-assessment-tax-bill">Check payment times</a> and <a className="underline underline-offset-2 hover:text-foreground" href="https://www.gov.uk/pay-self-assessment-tax-bill/through-your-tax-code">tax code eligibility</a> with HMRC.</p>
+          <KeyDatesList dates={dates.map((d) => ({ key: `${d.slug}-${d.at.getFullYear()}`, iso: `${d.at.getFullYear()}-${String(d.at.getMonth() + 1).padStart(2, "0")}-${String(d.at.getDate()).padStart(2, "0")}`, title: d.title, detail: d.detail, who: d.who, days: d.days }))} />
+        </div>
 
         <aside className="max-lg:order-first lg:sticky lg:top-28 lg:self-start">
           <div className="surface-card p-5 sm:p-8">
